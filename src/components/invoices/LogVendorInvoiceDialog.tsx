@@ -115,7 +115,6 @@ export function LogVendorInvoiceDialog({ open, onOpenChange, onCreated }: Props)
         item_id: l.item_id,
         quantity: l.quantity,
         unit_price: l.unit_price,
-        line_total: l.quantity * l.unit_price,
       }));
       const { error: le } = await supabase.from('ap_invoice_lines').insert(insertLines);
       if (le) throw le;

@@ -86,7 +86,6 @@ export function VendorInvoiceSubmission({ vendorId, userId, invoices, purchaseOr
         item_id: l.item_id,
         quantity: l.quantity,
         unit_price: l.unit_price,
-        line_total: l.quantity * l.unit_price,
       }));
       const { error: lineError } = await supabase.from('ap_invoice_lines').insert(invoiceLines);
       if (lineError) throw lineError;
